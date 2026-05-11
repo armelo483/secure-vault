@@ -1,0 +1,42 @@
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Domain/Entity/'
+            - '../src/Kernel.php'
+
+    # Domain interface → Infrastructure implementation bindings
+    App\Domain\Repository\OrganizationRepositoryInterface:
+        class: App\Infrastructure\Doctrine\Repository\DoctrineOrganizationRepository
+
+    App\Domain\Repository\UserRepositoryInterface:
+        class: App\Infrastructure\Doctrine\Repository\DoctrineUserRepository
+
+    App\Domain\Repository\VaultRepositoryInterface:
+        class: App\Infrastructure\Doctrine\Repository\DoctrineVaultRepository
+
+    App\Domain\Repository\SecretRepositoryInterface:
+        class: App\Infrastructure\Doctrine\Repository\DoctrineSecretRepository
+
+    App\Domain\Repository\AuditLogRepositoryInterface:
+        class: App\Infrastructure\Doctrine\Repository\DoctrineAuditLogRepository
+
+    App\Domain\Service\EncryptionServiceInterface:
+        class: App\Infrastructure\Security\Base64EncryptionService
+
+    App\Domain\Service\PasswordHasherInterface:
+        class: App\Infrastructure\Security\SymfonyPasswordHasher
+
+    App\Domain\Security\AuthorizationCheckerInterface:
+        class: App\Infrastructure\Security\SymfonyAuthorizationChecker
+
+    App\Infrastructure\Doctrine\EventSubscriber\DomainEventCollector:
+        tags:
+            - { name: doctrine.event_subscriber }
